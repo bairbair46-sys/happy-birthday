@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD DEL</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #0b0f19;
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            width: 90%;
+            max-width: 400px;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 2px solid #38bdf8;
+            text-align: center;
+        }
+        .page { display: none; }
+        .active { display: block; animation: slideIn 0.4s ease-out; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h2 { color: #38bdf8; margin-bottom: 15px; font-weight: 800; font-size: 24px; }
+        p { font-size: 15px; line-height: 1.6; margin-bottom: 25px; color: #94a3b8; }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+        button:hover { background: #0369a1; transform: translateY(-2px); }
+
+        .btn-flex {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-secondary {
+            background: #475569;
+            box-shadow: none;
+        }
+        .btn-secondary:hover { background: #334155; }
+
+        .letter-box {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            margin-bottom: 25px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #cbd5e1;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div id="page1" class="page active">
+        <h2>Aloo Del! 💎</h2>
+        <p>Ada pesan penting nih buat lu. Klik tombol di bawah bro.</p>
+        <button onclick="nextPage(2)">Geser 👉</button>
+    </div>
+
+    <div id="page2" class="page">
+        <h2>Ciyee yang Ultah... 😎</h2>
+        <p>Cuma mau bilang, selamat bertambah usia buat temen solid gw!</p>
+        <button onclick="nextPage(3)">Lanjut ➡️</button>
+    </div>
+
+    <div id="page3" class="page">
+        <h2>Mau Kado Gak Nih? 🎁</h2>
+        <p>Pilih yang jujur ya, jangan gengsi!</p>
+        <div class="btn-flex">
+            <button onclick="nextPage(4)">Mau Banget</button>
+            <button class="btn-secondary" onclick="alert('Ah boong lu wkwk, klik Mau Aja!')">Gak Usah</button>
+        </div>
+    </div>
+
+    <div id="page4" class="page">
+        <h2>Tapi Boong! 🤣</h2>
+        <p>Gajadi ngasih kado ah, dompet lagi tipis wkwk. Canda ya bro! Nih, lanjut baca doa dari gw.</p>
+        <button onclick="nextPage(5)">Buka Pesan Utama ⚡</button>
+    </div>
+
+    <div id="page5" class="page">
+        <h2>Happy Birthday, DEL! 👑</h2>
+        <p style="color: #38bdf8; font-weight: bold;">Happy Level Up Day, Bro! 🔥</p>
+
+        <div class="letter-box">
+            Keren lu bro udah sampai di titik ini, yang udah jauh banget dari gw yang masih tergantung ama ortu. Lu dah mandiri, dah kerja sendiri, ya nggak ngebebani ortu lu lah.
+
+            Pesan-pesan dari gw: kurangin kegiatan nggak penting lo, jaga kesehatan, jan kerja mulu, trus percaya diri. Lo udah hebat banget sampai titik ini!
+
+            Tahun depan kita bakal lulus sekolah trus pisah, nggak sekampung lagi. Mungkin lu bakal pergi buat cari tempat kerja yang bagus atau lanjutin pendidikan, tapi lo harus semangat harus lulus bareng ya.
+
+            Congrat dah dapet KTP! 🪪✊⚡
+        </div>
+
+        <p style="font-weight: bold; color: #38bdf8;">Have a Fabulous Birthday! 🍻</p>
+    </div>
+
+</div>
+
+<script>
+    function nextPage(pageNum) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + pageNum).classList.add('active');
+    }
+</script>
+</body>
+</html>
